@@ -1,0 +1,37 @@
+help
+pwd
+mkdir home etc
+mkdir home
+ls
+cd home
+mkdir user
+cd user
+pwd
+mkdir documents photos
+touch notes.txt
+touch notes.txt
+touch photos
+ls
+cd notes.txt
+cd inconnu
+cd documents
+pwd
+cd ..
+cd ..
+cd ..
+cd ..
+pwd
+cd home/user
+cd home
+cd user
+rm photos
+rm documents notes.txt
+ls
+cd /
+rm home
+rm -r home
+ls
+touch nom_beaucoup_trop_long_pour_tenir_dans_cinquante_caracteres.txt
+mkdir
+commande_inexistante
+exit

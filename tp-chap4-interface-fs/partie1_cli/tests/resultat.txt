@@ -1,0 +1,84 @@
+Mini-shell - système de fichiers en mémoire. Tapez 'help' pour l'aide.
+/$ help
+Commandes disponibles :
+  ls                 lister le répertoire courant
+  cd <nom> | .. | /  changer de répertoire
+  pwd                afficher le chemin complet
+  mkdir <nom>...     créer un ou plusieurs répertoires
+  touch <nom>...     créer un ou plusieurs fichiers vides
+  rm [-r] <nom>...   supprimer (-r : répertoire non vide)
+  help               afficher cette aide
+  exit               quitter
+/$ pwd
+/
+/$ mkdir home etc
+✓ Répertoire 'home' créé
+✓ Répertoire 'etc' créé
+/$ mkdir home
+Erreur: 'home' existe déjà dans ce répertoire
+/$ ls
+Contenu de /:
+d  home
+d  etc
+/$ cd home
+home$ mkdir user
+✓ Répertoire 'user' créé
+home$ cd user
+user$ pwd
+/home/user
+user$ mkdir documents photos
+✓ Répertoire 'documents' créé
+✓ Répertoire 'photos' créé
+user$ touch notes.txt
+✓ Fichier 'notes.txt' créé
+user$ touch notes.txt
+Le fichier 'notes.txt' existe déjà
+user$ touch photos
+Erreur: 'photos' est un répertoire
+user$ ls
+Contenu de user:
+d  documents
+d  photos
+-  notes.txt
+user$ cd notes.txt
+'notes.txt' n'est pas un répertoire
+user$ cd inconnu
+Répertoire 'inconnu' introuvable
+user$ cd documents
+documents$ pwd
+/home/user/documents
+documents$ cd ..
+user$ cd ..
+home$ cd ..
+/$ cd ..
+Déjà à la racine
+/$ pwd
+/
+/$ cd home/user
+Répertoire 'home/user' introuvable
+/$ cd home
+home$ cd user
+user$ rm photos
+✓ 'photos' supprimé
+user$ rm documents notes.txt
+✓ 'documents' supprimé
+✓ 'notes.txt' supprimé
+user$ ls
+Contenu de user:
+(vide)
+user$ cd /
+/$ rm home
+Erreur: le répertoire 'home' n'est pas vide (utilisez rm -r)
+/$ rm -r home
+✓ 'home' supprimé
+/$ ls
+Contenu de /:
+d  etc
+/$ touch nom_beaucoup_trop_long_pour_tenir_dans_cinquante_caracteres.txt
+Erreur: nom trop long (49 caractères maximum)
+/$ mkdir
+Usage: mkdir <nom>...
+/$ commande_inexistante
+Commande inconnue: 'commande_inexistante' (tapez 'help')
+/$ exit
+Au revoir !

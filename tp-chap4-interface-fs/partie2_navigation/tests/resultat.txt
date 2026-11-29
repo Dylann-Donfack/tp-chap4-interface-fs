@@ -1,0 +1,97 @@
+Mini-shell v2 - navigation dans l'arborescence. Tapez 'help' pour l'aide.
+/$ demo
+✓ Arborescence de démonstration créée (tapez 'tree')
+/$ tree
+/
+├── home
+│   └── user
+│       ├── documents
+│       │   ├── rapport.txt
+│       │   └── cours_se.pdf
+│       ├── photos
+│       │   └── vacances.jpg
+│       └── notes.txt
+└── etc
+    └── config.txt
+
+5 répertoire(s), 5 fichier(s)
+/$ dfs
+d /
+  d home
+    d user
+      d documents
+        - rapport.txt
+        - cours_se.pdf
+      d photos
+        - vacances.jpg
+      - notes.txt
+  d etc
+    - config.txt
+/$ find rapport.txt
+Fichier trouvé : /home/user/documents/rapport.txt
+/$ find photos
+Répertoire trouvé : /home/user/photos
+/$ find inexistant
+'inexistant' introuvable dans l'arborescence
+/$ cd /home/user/documents
+documents$ pwd
+/home/user/documents
+documents$ cd ../photos
+photos$ pwd
+/home/user/photos
+photos$ cd ../../..
+/$ pwd
+/
+/$ cd /etc/config.txt
+'/etc/config.txt' n'est pas un répertoire
+/$ ls /home/user
+Contenu de user:
+d  documents
+d  photos
+-  notes.txt
+/$ cp /home/user/notes.txt /etc
+✓ 'notes.txt' copié vers /etc/notes.txt
+/$ cp notes.txt /home/user/documents/notes_copie.txt
+(source trouvée par recherche : /home/user/notes.txt)
+✓ 'notes.txt' copié vers /home/user/documents/notes_copie.txt
+/$ cp /etc/config.txt /etc
+Erreur: 'config.txt' existe déjà dans ce répertoire
+/$ cp /home/user /etc
+cp: '/home/user' est un répertoire (seuls les fichiers sont copiés)
+/$ cp absent.txt /etc
+cp: 'absent.txt' introuvable
+/$ cp /etc/config.txt /dossier/inexistant/x.txt
+cp: répertoire de destination de '/dossier/inexistant/x.txt' introuvable
+/$ mkdir /home/user/documents/2026
+✓ Répertoire '2026' créé
+/$ touch home/user/documents/2026/tp4.c
+✓ Fichier 'tp4.c' créé
+/$ tree /home/user
+/home/user
+├── documents
+│   ├── rapport.txt
+│   ├── cours_se.pdf
+│   ├── notes_copie.txt
+│   └── 2026
+│       └── tp4.c
+├── photos
+│   └── vacances.jpg
+└── notes.txt
+
+3 répertoire(s), 6 fichier(s)
+/$ cd home/user
+user$ rm documents
+Erreur: le répertoire 'documents' n'est pas vide (utilisez rm -r)
+user$ rm -r /home
+Erreur: impossible de supprimer '/home' (répertoire courant ou parent)
+user$ rm -r documents
+✓ 'documents' supprimé
+user$ tree
+/home/user
+├── photos
+│   └── vacances.jpg
+└── notes.txt
+
+1 répertoire(s), 2 fichier(s)
+user$ exit
+Au revoir !

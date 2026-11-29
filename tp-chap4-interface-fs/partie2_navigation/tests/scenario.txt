@@ -1,0 +1,29 @@
+demo
+tree
+dfs
+find rapport.txt
+find photos
+find inexistant
+cd /home/user/documents
+pwd
+cd ../photos
+pwd
+cd ../../..
+pwd
+cd /etc/config.txt
+ls /home/user
+cp /home/user/notes.txt /etc
+cp notes.txt /home/user/documents/notes_copie.txt
+cp /etc/config.txt /etc
+cp /home/user /etc
+cp absent.txt /etc
+cp /etc/config.txt /dossier/inexistant/x.txt
+mkdir /home/user/documents/2026
+touch home/user/documents/2026/tp4.c
+tree /home/user
+cd home/user
+rm documents
+rm -r /home
+rm -r documents
+tree
+exit
